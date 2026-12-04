@@ -99,12 +99,12 @@ class Recorder:
         return nonfoot or tilt > 45 or d.qpos[2] < .085 or not np.isfinite(d.qpos).all()
 
 
-def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed=None):
+def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed=None, lag=0, pulse_ticks=0):
     bam = playback.load_bam_model(playback.BAM_KP_FW, voltage, None)
     m, d, ctrl, names = playback.load_mujoco_with_bam(
         str(upstream / playback.MICRODUCK_XML), bam, DT, .1, playback.BAM_VIN_MIN)
     p = playback.PolicyInference(m, d, str(weights), bam_ctrl=ctrl, use_projected_gravity=True,
-                                 new_cmd_obs=True)
+                                 new_cmd_obs=True, delay_min_lag=lag, delay_max_lag=lag)
     meta = p.walking_session.get_modelmeta().custom_metadata_map
     if names != meta['joint_names'].split(',') or p.get_observations().shape != (61,):
         raise ValueError('Upstream joint/observation contract mismatch')
@@ -119,6 +119,8 @@ def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed
     initial = d.qpos.copy()
     for k in range(250):
         if k == 50:
+            p.set_vel_cmd(*((.4, 0.) if pulse_ticks else cmd))
+        if pulse_ticks and k == 50 + pulse_ticks:
             p.set_vel_cmd(*cmd)
         obs = p.get_observations()
         raw = np.zeros(14) if home else p.infer()
@@ -152,7 +154,7 @@ def record(out, label, playback, args, target, cmd, **kwargs):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('phase', choices=('reference', 'pilot'))
+    p.add_argument('phase', choices=('reference', 'initiation', 'pilot'))
     p.add_argument('--out', type=Path, required=True, help='new directory for this phase')
     p.add_argument('--upstream', type=Path, default=Path.home()/'microduck_rl')
     p.add_argument('--weights', type=Path, default=Path('.cache/study03-alpha-walking.onnx'))
@@ -166,6 +168,11 @@ def main():
     if args.phase == 'reference':
         for label, cmd in REFERENCE.items():
             record(args.out, label, runtime, args, cmd, cmd, home=label=='home')
+    elif args.phase == 'initiation':
+        for lag in (0, 1):
+            for name, vx in [('forward', .4), ('reverse', -.3), ('zero', 0.)]:
+                cmd = (vx, 0.)
+                record(args.out, f'{name}-lag{lag}', runtime, args, cmd, cmd, lag=lag)
     else:
         from movement_lab.pilot03 import pilot
         pilot(args, runtime)

@@ -1,0 +1,12 @@
+{
+  "upstream": "b02fdea4902c2b93b7d34a83a6f05da4ececb7d3",
+  "weights_url": "https://huggingface.co/pollen-robotics/microduck-policies/resolve/v8/alpha_walking.onnx",
+  "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+  "versions": {
+    "numpy": "2.4.1",
+    "scipy": "1.18.0",
+    "mujoco": "3.10.0",
+    "better-actuator-models": "1.0.1",
+    "onnxruntime": "1.24.4"
+  }
+}

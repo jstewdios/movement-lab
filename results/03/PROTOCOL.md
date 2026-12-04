@@ -40,3 +40,43 @@ attribution additionally requires the commanded bout to exceed matched
 zero-command travel projected on that axis by ≥50 mm. Sliding, a falling
 endpoint, or a single transient cannot satisfy these criteria. These are
 study-specific thresholds, not a general definition of animal gait.
+
+## Initiation probes, declared after the five reference trials
+
+All three nominal twist inputs left both feet in contact. Upstream reports
+walking at +0.4 m/s in its teacher benchmark. Its actuator training config
+also includes 3–6 physics ticks of delay. Test +0.4, −0.3 and zero with
+either default playback or its one-policy-period delay (20 ms = four physics
+ticks). Six deterministic trials with the same cue and thresholds. The
+stronger commands and delay are diagnostic factors. Repeating zero at lag
+zero checks recorder determinism. Cap this stage at 30 simulated seconds.
+
+## Startup-pulse feasibility pilot, fixed after initiation probes
+
+At +0.4 m/s the teacher starts alternating. At +0.2 m/s from stance it stays
+planted. Can a brief higher command access a slow walking behavior that
+persists after the pulse? Use the same actor, actuator, cue and plant as
+the lag-zero reference. Change only the number of 20 ms command periods at
++0.4, then request +0.2 until 5 s. The experimenter supplies this command
+family. Experience selects one duration; gait generation is inherited.
+
+Search 0, 10, 20, 40 and 50 periods on paired reset seeds 301 and 302 (uniform
+±0.01 rad per joint around HOME). Select once by most late successes, then
+smallest mean absolute error to the requested +0.20 m/s in the final 2 s
+(assign 1 m/s error to early stops), then shortest pulse. Late success requires
+the predeclared bout, ≥3 successive directed alternating steps taking off at
+or after 3 s, and ≥80 mm forward COM travel during [3,5] s. This last interval
+starts ≥1 s after even the longest pulse. A short transient cannot pass.
+
+Freeze the winner, evaluate on reset seeds 311–314 against direct +0.2,
+constant +0.4 and a prespecified 0.60 s pulse with the identical final request.
+Include zero command for paired drift; require the 50 mm drift-adjusted travel
+margin as well for held-out success. Deterministic duplicate arms may reuse
+identical records, explicitly labelled. Feasibility requires ≥3/4 late successes
+and ≥2 more than direct. Compare the fixed pulse separately to judge the
+value of selecting duration. No optimization on held-out data. These are
+four local initial-pose perturbations, not independent trained policies.
+
+One CPU process, 10 fitting trials + at most 20 test trials of 5 s each
+(≤30,000 physics steps), with a 180 s wall-time launch cutoff. Every trial
+and endpoint remains inspectable. No larger run is scheduled.
