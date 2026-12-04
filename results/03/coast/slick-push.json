@@ -1,0 +1,112 @@
+{
+  "label": "slick-push",
+  "target_xy": [
+    0.2,
+    0.0
+  ],
+  "command_xy": [
+    0.0,
+    0.0
+  ],
+  "condition": {
+    "push": 0.2,
+    "slippery": true
+  },
+  "wall_s": 1.4621139240000502,
+  "sha256": "f1282dabb8a8c2ce22982ebc69ef7d44afa00f1372d2ff9a5d4b9dbcc7acbd34",
+  "body_parent": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    1,
+    7,
+    8,
+    9,
+    1,
+    11,
+    12,
+    13,
+    14
+  ],
+  "body_names": [
+    "world",
+    "trunk_base",
+    "yaw2roll",
+    "hip_l",
+    "upper_leg_left",
+    "leg",
+    "ankle_left",
+    "neck",
+    "neck_pitch",
+    "yaw_roll_motion",
+    "jaw_soft",
+    "bearing_roll",
+    "hip_l_2",
+    "upper_leg_right",
+    "leg_2",
+    "ankle_right"
+  ],
+  "foot_body": [
+    6,
+    15
+  ],
+  "initial_qpos": [
+    0.0,
+    0.0,
+    0.125,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.08730000257492065,
+    -0.4578999876976013,
+    -0.004900000058114529,
+    0.453000009059906,
+    0.3490999937057495,
+    0.3490999937057495,
+    0.0,
+    0.0,
+    0.0,
+    0.08730000257492065,
+    0.4578999876976013,
+    0.004900000058114529,
+    -0.453000009059906
+  ],
+  "mass_kg": 0.7372431799999999,
+  "onnx_metadata": {
+    "action_scale": "1.0",
+    "command_names": "twist,head_pose,body_pose",
+    "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+    "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+    "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+    "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+    "run_path": "None"
+  },
+  "complete": true,
+  "failure": null,
+  "end_s": 4.999999999999916,
+  "steps": [],
+  "longest_directed_alternation": 0,
+  "bout": false,
+  "com_delta_m": [
+    0.2056505203850837,
+    -0.002138477722915971
+  ],
+  "along_m": 0.2056505203850837,
+  "cross_m": -0.002138477722915971,
+  "half_progress_m": [
+    0.2052454386907794,
+    0.0004050816943042823
+  ],
+  "max_pen_m": 0.0027476642038314755,
+  "slip_distance_m": [
+    0.20044619430924848,
+    0.1952132512392173
+  ]
+}

@@ -3,7 +3,8 @@ import time
 
 import numpy as np
 
-from movement_lab.study03 import record, write_json
+from movement_lab.gait03 import alternating_steps
+
 
 TRAIN = (301, 302)
 TEST = (311, 312, 313, 314)
@@ -11,15 +12,7 @@ DURATIONS = (0, 10, 20, 40, 50)
 
 
 def late(row):
-    run = longest = 0
-    previous = None
-    for step in row['steps']:
-        if step['off_s'] < 3:
-            continue
-        directed = step['delta_m'][0] >= .005
-        run = (run + 1 if previous != step['side'] else 1) if directed else 0
-        longest = max(longest, run)
-        previous = step['side']
+    longest = alternating_steps(row['steps'], (1,0), start_s=3.)
     dx = row['half_progress_m'][1]
     ok = row['bout'] and longest >= 3 and dx >= .08
     return dict(late_forward_m=dx, late_alternation=longest, late_success=ok,
@@ -34,6 +27,8 @@ def choose(rows):
 
 
 def pilot(args, runtime):
+    from movement_lab.study03 import record, write_json
+
     start = time.monotonic()
     def trial(label, seed, ticks, vx):
         if time.monotonic() - start > 180:

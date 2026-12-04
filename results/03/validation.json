@@ -1,0 +1,55 @@
+{
+  "records": 45,
+  "frames": 44232,
+  "verified_prefix_groups": 9,
+  "reference_comparisons": {
+    "reference/forward": {
+      "control": "reference/zero",
+      "margin_m": 0.0053139161342821775,
+      "success": false
+    },
+    "reference/reverse": {
+      "control": "reference/zero",
+      "margin_m": 0.005622260745049169,
+      "success": false
+    },
+    "reference/left": {
+      "control": "reference/zero",
+      "margin_m": 0.0005614527629153315,
+      "success": false
+    },
+    "initiation/forward-lag0": {
+      "control": "initiation/zero-lag0",
+      "margin_m": 0.6526473150562465,
+      "success": true
+    },
+    "initiation/reverse-lag0": {
+      "control": "initiation/zero-lag0",
+      "margin_m": 0.008331166714578436,
+      "success": false
+    },
+    "initiation/forward-lag1": {
+      "control": "initiation/zero-lag1",
+      "margin_m": 0.7279678031413982,
+      "success": true
+    },
+    "initiation/reverse-lag1": {
+      "control": "initiation/zero-lag1",
+      "margin_m": 0.008377879831758608,
+      "success": false
+    }
+  },
+  "selected_ticks": 10,
+  "held_out_successes": {
+    "selected": 4,
+    "fixed": 4,
+    "direct": 0,
+    "strong": 4
+  },
+  "feasible": true,
+  "onnx_spotcheck": true,
+  "exact_resimulations": [
+    "initiation/forward-lag0",
+    "pilot/test-311-selected"
+  ]
+}

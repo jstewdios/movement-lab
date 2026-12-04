@@ -80,3 +80,14 @@ four local initial-pose perturbations, not independent trained policies.
 One CPU process, 10 fitting trials + at most 20 test trials of 5 s each
 (≤30,000 physics steps), with a 180 s wall-time launch cutoff. Every trial
 and endpoint remains inspectable. No larger run is scheduled.
+
+## Sliding control for the displacement measure
+
+After selection, run a separate 2×2 physics diagnostic. At 1 s leave the
+walking actor's command at zero. Add either 0 or +0.20 m/s to world-x root
+velocity (the 00B intervention). Keep ordinary contact friction or change
+floor and sole sliding coefficients to 0.01 at that same instant. Apply the
+same forward refresh in all four cells. Four 5 s trials, identical prefix,
+no learning or selection. Score mechanical travel against +x to test false
+positives, and retain the actual zero command in every record. This constructed
+low-friction condition isolates externally driven coasting in simulation.

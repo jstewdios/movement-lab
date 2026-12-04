@@ -99,7 +99,7 @@ class Recorder:
         return nonfoot or tilt > 45 or d.qpos[2] < .085 or not np.isfinite(d.qpos).all()
 
 
-def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed=None, lag=0, pulse_ticks=0):
+def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed=None, lag=0, pulse_ticks=0, push=None, slippery=False):
     bam = playback.load_bam_model(playback.BAM_KP_FW, voltage, None)
     m, d, ctrl, names = playback.load_mujoco_with_bam(
         str(upstream / playback.MICRODUCK_XML), bam, DT, .1, playback.BAM_VIN_MIN)
@@ -119,6 +119,11 @@ def run_trial(playback, upstream, weights, cmd, *, home=False, voltage=7.4, seed
     initial = d.qpos.copy()
     for k in range(250):
         if k == 50:
+            if push is not None:
+                if slippery:
+                    m.geom_friction[[recorder.floor, *recorder.feet], 0] = .01
+                d.qvel[0] += push
+                mujoco.mj_forward(m, d)
             p.set_vel_cmd(*((.4, 0.) if pulse_ticks else cmd))
         if pulse_ticks and k == 50 + pulse_ticks:
             p.set_vel_cmd(*cmd)
@@ -154,7 +159,7 @@ def record(out, label, playback, args, target, cmd, **kwargs):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('phase', choices=('reference', 'initiation', 'pilot'))
+    p.add_argument('phase', choices=('reference', 'initiation', 'pilot', 'coast'))
     p.add_argument('--out', type=Path, required=True, help='new directory for this phase')
     p.add_argument('--upstream', type=Path, default=Path.home()/'microduck_rl')
     p.add_argument('--weights', type=Path, default=Path('.cache/study03-alpha-walking.onnx'))
@@ -173,6 +178,11 @@ def main():
             for name, vx in [('forward', .4), ('reverse', -.3), ('zero', 0.)]:
                 cmd = (vx, 0.)
                 record(args.out, f'{name}-lag{lag}', runtime, args, cmd, cmd, lag=lag)
+    elif args.phase == 'coast':
+        for friction, slippery in [('ordinary', False), ('slick', True)]:
+            for treatment, push in [('sham', 0.), ('push', .2)]:
+                record(args.out, f'{friction}-{treatment}', runtime, args, (.2, 0.), (0., 0.),
+                       push=push, slippery=slippery)
     else:
         from movement_lab.pilot03 import pilot
         pilot(args, runtime)

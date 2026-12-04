@@ -45,6 +45,24 @@ def failure(r):
     return None
 
 
+def alternating_steps(events, axis, start_s=0.):
+    """Longest consecutive alternating sequence directed along the requested axis."""
+    chain = longest = 0
+    prev = None
+    for ev in events:
+        if ev['off_s'] < start_s:
+            continue
+        if np.dot(ev['delta_m'], axis) < .005:
+            chain = 0
+        elif prev == ev['side']:
+            chain = 1
+        else:
+            chain += 1
+        prev = ev['side']
+        longest = max(chain, longest)
+    return longest
+
+
 def analyze(r, target):
     cause = failure(r)
     complete = len(r['time_s']) == 1000 and cause is None
@@ -58,13 +76,7 @@ def analyze(r, target):
     delta = r['com'][-1, :2] - r['com'][e0, :2]
     progress = float(delta @ u)
     halves = np.diff(r['com'][[e0, mid, -1], :2] @ u)
-    chain = longest = 0
-    prev = None
-    for ev in events:
-        directed = np.dot(ev['delta_m'], u) >= .005
-        chain = (chain + 1 if prev != ev['side'] else 1) if directed else 0
-        prev = ev['side']
-        longest = max(chain, longest)
+    longest = alternating_steps(events, u)
     cross = float(delta @ [-u[1], u[0]])
     bout = bool(complete and longest >= 3 and np.all(halves > 0) and
                 progress >= .060 and abs(cross) < progress)
