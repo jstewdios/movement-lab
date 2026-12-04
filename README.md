@@ -612,3 +612,14 @@ python -m movement_lab.validate02e --verify   # portable hash check
 
 The compiled historical model and the replay's raw 200 Hz records stay local and
 are hashed in `results/02e/manifest.json`. This remains a simulation study.
+
+## Movement Lab 03 — First Steps
+
+The upstream walk teacher took 19 alternating steps and advanced 653 mm under
+a +0.40 m/s forward command. A 0.20 s startup pulse let it keep walking under
+a lower +0.20 m/s request on four held-out resets. Direct requests produced
+zero steps on all four. A fixed longer pulse also succeeded on all four.
+
+[Read the findings](results/03/REPORT.md) ·
+[Open the synchronized replay locally](results/03/replay.html) ·
+[Reproduce and audit the CPU experiments](results/03/REPRODUCE.md)

@@ -1,0 +1,112 @@
+{
+  "label": "test-314-zero",
+  "target_xy": [
+    0.0,
+    0.0
+  ],
+  "command_xy": [
+    0.0,
+    0.0
+  ],
+  "condition": {
+    "seed": 314,
+    "pulse_ticks": 0
+  },
+  "wall_s": 1.4118137919999754,
+  "sha256": "d529237ffc2bbcf42a35a1665f03c34c09cc20969dd5682e1ea05a01217acb04",
+  "body_parent": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    1,
+    7,
+    8,
+    9,
+    1,
+    11,
+    12,
+    13,
+    14
+  ],
+  "body_names": [
+    "world",
+    "trunk_base",
+    "yaw2roll",
+    "hip_l",
+    "upper_leg_left",
+    "leg",
+    "ankle_left",
+    "neck",
+    "neck_pitch",
+    "yaw_roll_motion",
+    "jaw_soft",
+    "bearing_roll",
+    "hip_l_2",
+    "upper_leg_right",
+    "leg_2",
+    "ankle_right"
+  ],
+  "foot_body": [
+    6,
+    15
+  ],
+  "initial_qpos": [
+    0.0,
+    0.0,
+    0.125,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00845084347977103,
+    -0.08304704628569212,
+    -0.45285907829385297,
+    -0.0034983952776322623,
+    0.4455983652631191,
+    0.34444134755166655,
+    0.34425725147548,
+    -0.004221987559415081,
+    0.008041243326725159,
+    0.000545164567944869,
+    0.08438417289750305,
+    0.46172975387974186,
+    0.009754948067759714,
+    -0.4469279996406891
+  ],
+  "mass_kg": 0.7372431799999999,
+  "onnx_metadata": {
+    "action_scale": "1.0",
+    "command_names": "twist,head_pose,body_pose",
+    "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+    "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+    "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+    "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+    "run_path": "None"
+  },
+  "complete": true,
+  "failure": null,
+  "end_s": 4.999999999999916,
+  "steps": [],
+  "longest_directed_alternation": 0,
+  "bout": false,
+  "com_delta_m": [
+    0.00024199502528749785,
+    1.9751947542840775e-06
+  ],
+  "along_m": 0.0,
+  "cross_m": 0.0,
+  "half_progress_m": [
+    0.0,
+    0.0
+  ],
+  "max_pen_m": 0.002952875814263677,
+  "slip_distance_m": [
+    0.00043194715048959915,
+    0.00038322551814014115
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "label": "test-314-selected",
+  "target_xy": [
+    0.2,
+    0.0
+  ],
+  "command_xy": [
+    0.2,
+    0.0
+  ],
+  "condition": {
+    "seed": 314,
+    "pulse_ticks": 10
+  },
+  "wall_s": 1.3742959749999955,
+  "sha256": "066ec6a1966ef909f0922f3cba3cbdd7fee5f3e07a4e2b9c56a39c200c7b533e",
+  "body_parent": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    1,
+    7,
+    8,
+    9,
+    1,
+    11,
+    12,
+    13,
+    14
+  ],
+  "body_names": [
+    "world",
+    "trunk_base",
+    "yaw2roll",
+    "hip_l",
+    "upper_leg_left",
+    "leg",
+    "ankle_left",
+    "neck",
+    "neck_pitch",
+    "yaw_roll_motion",
+    "jaw_soft",
+    "bearing_roll",
+    "hip_l_2",
+    "upper_leg_right",
+    "leg_2",
+    "ankle_right"
+  ],
+  "foot_body": [
+    6,
+    15
+  ],
+  "initial_qpos": [
+    0.0,
+    0.0,
+    0.125,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00845084347977103,
+    -0.08304704628569212,
+    -0.45285907829385297,
+    -0.0034983952776322623,
+    0.4455983652631191,
+    0.34444134755166655,
+    0.34425725147548,
+    -0.004221987559415081,
+    0.008041243326725159,
+    0.000545164567944869,
+    0.08438417289750305,
+    0.46172975387974186,
+    0.009754948067759714,
+    -0.4469279996406891
+  ],
+  "mass_kg": 0.7372431799999999,
+  "onnx_metadata": {
+    "action_scale": "1.0",
+    "command_names": "twist,head_pose,body_pose",
+    "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+    "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+    "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+    "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+    "run_path": "None"
+  },
+  "complete": true,
+  "failure": null,
+  "end_s": 4.999999999999916,
+  "steps": [
+    {
+      "side": "L",
+      "off_s": 1.215,
+      "land_s": 1.34,
+      "delta_m": [
+        0.02727057652035343,
+        0.006706748973514545
+      ],
+      "clearance_m": 0.003810083334626206,
+      "stance_excursion_m": 0.0007304386843156076,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.198372103273473
+    },
+    {
+      "side": "R",
+      "off_s": 1.35,
+      "land_s": 1.54,
+      "delta_m": [
+        0.035897681888281754,
+        0.0021595512366526723
+      ],
+      "clearance_m": 0.00955846461946245,
+      "stance_excursion_m": 0.0006135342952465941,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.735651264496077
+    },
+    {
+      "side": "L",
+      "off_s": 1.55,
+      "land_s": 1.74,
+      "delta_m": [
+        0.027374531572119956,
+        -0.00046135003083738746
+      ],
+      "clearance_m": 0.01029849880733179,
+      "stance_excursion_m": 0.0012710817765722992,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.9065351387022016
+    },
+    {
+      "side": "R",
+      "off_s": 1.75,
+      "land_s": 1.945,
+      "delta_m": [
+        0.02588651145468661,
+        -0.0005203537135212224
+      ],
+      "clearance_m": 0.011129400667230668,
+      "stance_excursion_m": 0.0007771257893200919,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.8476293151196845
+    },
+    {
+      "side": "L",
+      "off_s": 1.955,
+      "land_s": 2.145,
+      "delta_m": [
+        0.02651802262991093,
+        0.0023233356948742095
+      ],
+      "clearance_m": 0.010652608084372083,
+      "stance_excursion_m": 0.0011840793560736562,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.804526712360827
+    },
+    {
+      "side": "R",
+      "off_s": 2.1550000000000002,
+      "land_s": 2.345,
+      "delta_m": [
+        0.024624850863377526,
+        -0.0016945198536377493
+      ],
+      "clearance_m": 0.010461576001471243,
+      "stance_excursion_m": 0.0009450811394940399,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.760401331129675
+    },
+    {
+      "side": "L",
+      "off_s": 2.355,
+      "land_s": 2.545,
+      "delta_m": [
+        0.024011880620874768,
+        0.0017191175497239253
+      ],
+      "clearance_m": 0.010597039208258482,
+      "stance_excursion_m": 0.0011656588965594644,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.832380301372188
+    },
+    {
+      "side": "R",
+      "off_s": 2.555,
+      "land_s": 2.745,
+      "delta_m": [
+        0.025120870869418194,
+        -0.0015463504170928205
+      ],
+      "clearance_m": 0.010601360788444949,
+      "stance_excursion_m": 0.0009275406771307752,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.4605858059125683
+    },
+    {
+      "side": "L",
+      "off_s": 2.7600000000000002,
+      "land_s": 2.945,
+      "delta_m": [
+        0.024119246684726425,
+        0.001972414848186166
+      ],
+      "clearance_m": 0.010271994404368403,
+      "stance_excursion_m": 0.0009669043621439785,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.8939214219260028
+    },
+    {
+      "side": "R",
+      "off_s": 2.955,
+      "land_s": 3.145,
+      "delta_m": [
+        0.025517743063677087,
+        -0.0007657592232620664
+      ],
+      "clearance_m": 0.010650036140115825,
+      "stance_excursion_m": 0.0008474641316871601,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.7044827810410643
+    },
+    {
+      "side": "L",
+      "off_s": 3.1550000000000002,
+      "land_s": 3.34,
+      "delta_m": [
+        0.0254841978228022,
+        0.002886141340305376
+      ],
+      "clearance_m": 0.010336812124666285,
+      "stance_excursion_m": 0.001052990147165508,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.2475060573154333
+    },
+    {
+      "side": "R",
+      "off_s": 3.35,
+      "land_s": 3.54,
+      "delta_m": [
+        0.02766327189583212,
+        -0.0009800029081008174
+      ],
+      "clearance_m": 0.010117922804148215,
+      "stance_excursion_m": 0.0010182797330601187,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.8093409716441102
+    },
+    {
+      "side": "L",
+      "off_s": 3.5500000000000003,
+      "land_s": 3.74,
+      "delta_m": [
+        0.02671712219265207,
+        0.002375984217986661
+      ],
+      "clearance_m": 0.011023667119204907,
+      "stance_excursion_m": 0.0011073473950773773,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.1918431952456956
+    },
+    {
+      "side": "R",
+      "off_s": 3.755,
+      "land_s": 3.94,
+      "delta_m": [
+        0.025570621357438067,
+        -0.001527737560392331
+      ],
+      "clearance_m": 0.010059083414718761,
+      "stance_excursion_m": 0.0007582064349514336,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.778193521691125
+    },
+    {
+      "side": "L",
+      "off_s": 3.95,
+      "land_s": 4.14,
+      "delta_m": [
+        0.026438994198069,
+        0.0020797637281766215
+      ],
+      "clearance_m": 0.01103492814741477,
+      "stance_excursion_m": 0.0011162994985754796,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.147931955569313
+    },
+    {
+      "side": "R",
+      "off_s": 4.155,
+      "land_s": 4.34,
+      "delta_m": [
+        0.026615609755402253,
+        -0.0016032244125445058
+      ],
+      "clearance_m": 0.0099469741960225,
+      "stance_excursion_m": 0.0008082342528116706,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.8495588749737757
+    },
+    {
+      "side": "L",
+      "off_s": 4.3500000000000005,
+      "land_s": 4.545,
+      "delta_m": [
+        0.028473791614278737,
+        0.0012895740056100835
+      ],
+      "clearance_m": 0.011638337158927316,
+      "stance_excursion_m": 0.0013964409207960348,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.8713299880165573
+    },
+    {
+      "side": "R",
+      "off_s": 4.555,
+      "land_s": 4.745,
+      "delta_m": [
+        0.022107883234831066,
+        -0.0024099898991960245
+      ],
+      "clearance_m": 0.010635987699802903,
+      "stance_excursion_m": 0.0011525909057711829,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.3451805393592684
+    },
+    {
+      "side": "L",
+      "off_s": 4.76,
+      "land_s": 4.945,
+      "delta_m": [
+        0.023586411780715966,
+        0.001133905443595415
+      ],
+      "clearance_m": 0.010334591358607087,
+      "stance_excursion_m": 0.0009406549222832644,
+      "support_fraction": 1.0,
+      "landing_peak_bw": 2.931772099552966
+    }
+  ],
+  "longest_directed_alternation": 19,
+  "bout": true,
+  "com_delta_m": [
+    0.25518118011423857,
+    0.016550750943770932
+  ],
+  "along_m": 0.25518118011423857,
+  "cross_m": 0.016550750943770932,
+  "half_progress_m": [
+    0.12835927335615466,
+    0.1268219067580839
+  ],
+  "max_pen_m": 0.002952875814263677,
+  "slip_distance_m": [
+    0.028039716766415704,
+    0.026496586811452505
+  ]
+}
